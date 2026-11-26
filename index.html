@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#03060f" />
+<title>قرعه‌کشی ۵۰۰۰ روباکس — AryanGamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --neon:#00e5ff;
+    --neon-blue:#0077ff;
+    --bg:#03060f;
+    --success:#00ffa3;
+  }
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, #0a2a4a 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 110%, #061a2e 0%, transparent 60%),
+      var(--bg);
+    font-family:'Vazirmatn', system-ui, -apple-system, sans-serif;
+    color:#dff6ff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    padding:16px 14px 26px;
+    min-height:100dvh;
+    user-select:none;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(circle at 50% 35%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(circle at 50% 35%, #000 0%, transparent 78%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ============ Header ============ */
+  header{
+    position:relative;z-index:2;text-align:center;
+    padding:6px 0 4px;
+    max-width:min(94vw,480px);
+  }
+  .crown{
+    font-size:22px;line-height:1;
+    filter:drop-shadow(0 0 10px var(--neon));
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:clamp(16px,4.5vw,21px);
+    font-weight:900;
+    line-height:1.55;
+    color:#eafcff;
+    text-shadow:0 0 8px var(--neon),0 0 24px var(--neon),0 0 54px rgba(0,119,255,.75);
+    letter-spacing:-0.3px;
+  }
+  h1 .highlight{
+    color:var(--neon);
+    display:inline-block;
+    text-shadow:0 0 10px var(--neon),0 0 30px var(--neon),0 0 60px rgba(0,119,255,.9);
+  }
+  .sub{
+    font-size:12px;letter-spacing:.1em;margin-top:10px;
+    color:rgba(0,229,255,.7);
+    font-weight:600;
+  }
+  .sub b{color:var(--neon);text-shadow:0 0 10px var(--neon);}
+
+  /* ============ Form Card ============ */
+  .form-card{
+    position:relative;
+    width:min(94vw,480px);
+    background:linear-gradient(160deg, rgba(0,229,255,.05), rgba(0,119,255,.02));
+    border:1.5px solid rgba(0,229,255,.4);
+    border-radius:22px;
+    padding:22px 18px 20px;
+    box-shadow:
+      0 0 24px rgba(0,229,255,.15),
+      inset 0 0 40px rgba(0,229,255,.04);
+    backdrop-filter:blur(10px);
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  /* Field */
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field label{
+    font-size:12.5px;font-weight:600;
+    color:#bff6ff;
+    letter-spacing:.03em;
+    display:flex;align-items:center;gap:6px;
+  }
+  .field label .num{
+    display:inline-grid;place-items:center;
+    width:20px;height:20px;border-radius:50%;
+    background:rgba(0,229,255,.15);
+    border:1px solid rgba(0,229,255,.5);
+    font-size:10px;color:var(--neon);
+    font-weight:800;
+    box-shadow:0 0 8px rgba(0,229,255,.3);
+  }
+
+  /* Input group */
+  .input-group{
+    display:flex;
+    align-items:stretch;
+    background:rgba(0,20,35,.55);
+    border:1.5px solid rgba(0,229,255,.3);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.22s;
+    box-shadow:inset 0 0 18px rgba(0,229,255,.05);
+  }
+  .input-group:focus-within{
+    border-color:var(--neon);
+    box-shadow:
+      0 0 14px rgba(0,229,255,.4),
+      inset 0 0 18px rgba(0,229,255,.1);
+  }
+  .input-group.success{
+    border-color:var(--success);
+    box-shadow:0 0 14px rgba(0,255,163,.3);
+  }
+  .prefix{
+    display:flex;align-items:center;
+    padding:0 14px;
+    background:rgba(0,229,255,.1);
+    border-left:1.5px solid rgba(0,229,255,.25);
+    color:var(--neon);
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:.02em;
+    text-shadow:0 0 8px var(--neon);
+    flex-shrink:0;
+  }
+  .input-group input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#eafcff;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    padding:13px 14px;
+    direction:ltr;
+    text-align:left;
+  }
+  .input-group input::placeholder{
+    color:rgba(0,229,255,.28);
+    font-weight:400;
+  }
+
+  /* Hint */
+  .hint{
+    font-size:11.5px;
+    min-height:16px;
+    line-height:1.4;
+    padding:0 4px;
+    color:rgba(0,229,255,.45);
+    transition:.2s;
+  }
+  .hint.success{color:var(--success);}
+
+  /* ============ Submit Button ============ */
+  .submit-btn{
+    position:relative;
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:2px solid var(--neon);
+    background:linear-gradient(135deg, rgba(0,229,255,.25), rgba(0,119,255,.2));
+    color:#eafcff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.03em;
+    cursor:pointer;
+    overflow:hidden;
+    transition:.22s;
+    box-shadow:
+      0 0 18px rgba(0,229,255,.5),
+      inset 0 0 20px rgba(0,229,255,.15);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;
+    text-shadow:0 0 8px rgba(0,229,255,.6);
+  }
+  .submit-btn:hover:not(:disabled){
+    background:linear-gradient(135deg, rgba(0,229,255,.4), rgba(0,119,255,.3));
+    box-shadow:0 0 30px rgba(0,229,255,.75), inset 0 0 24px rgba(0,229,255,.2);
+  }
+  .submit-btn:active:not(:disabled){transform:scale(.97);}
+  .submit-btn:disabled{
+    cursor:not-allowed;
+    opacity:.5;
+    filter:grayscale(0.5);
+  }
+  .submit-btn.loading .btn-text{display:none;}
+  .submit-btn.loading .btn-spinner{display:inline-block;}
+  .btn-spinner{
+    display:none;
+    width:22px;height:22px;
+    border:2.5px solid rgba(0,229,255,.25);
+    border-top-color:var(--neon);
+    border-radius:50%;
+    animation:spin 0.7s linear infinite;
+    box-shadow:0 0 10px rgba(0,229,255,.6);
+  }
+
+  /* ============ Modal ============ */
+  .modal-overlay{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:20px;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .modal-overlay.show{display:flex;opacity:1;}
+  .modal-box{
+    background:rgba(5,20,35,.85);
+    border:1.5px solid rgba(0,229,255,.55);
+    border-radius:22px;
+    padding:26px 22px 20px;
+    max-width:340px;
+    width:100%;
+    text-align:center;
+    box-shadow:
+      0 0 30px rgba(0,229,255,.5),
+      0 0 80px rgba(0,119,255,.3),
+      inset 0 0 30px rgba(0,229,255,.08);
+    backdrop-filter:blur(20px);
+    transform:scale(.8);
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .modal-overlay.show .modal-box{transform:scale(1);}
+  .modal-icon{
+    width:62px;height:62px;
+    border-radius:50%;
+    margin:0 auto 16px;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 40% 35%, #a9ffe1, #00ffa3 55%, #00b877);
+    box-shadow:0 0 24px rgba(0,255,163,.7), inset 0 0 16px rgba(255,255,255,.3);
+    animation:pop .55s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-icon svg{
+    width:32px;height:32px;
+    stroke:#003020;fill:none;
+    stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .modal-box h3{
+    font-size:17px;font-weight:900;
+    color:#eafcff;margin-bottom:10px;
+    text-shadow:0 0 12px var(--neon);
+  }
+  .modal-box p{
+    font-size:13px;
+    line-height:1.85;
+    color:#bff6ff;
+    margin-bottom:18px;
+  }
+
+  @media (max-height:740px){
+    body{gap:10px;padding:12px 12px 20px;}
+    .form-card{padding:16px 14px;gap:14px;}
+    .field{gap:6px;}
+    .input-group input{padding:11px 12px;}
+    .submit-btn{min-height:48px;padding:13px;}
+    h1{font-size:15px;}
+    .sub{font-size:11px;margin-top:6px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="crown">👑</div>
+    <h1>
+      صفحه ثبت نام در قرعه کشی
+      <span class="highlight">۵۰۰۰ روباکس</span>
+      <br>
+      دوبل کانال <span class="highlight">AryanGamer</span>
+    </h1>
+    <div class="sub">🎁 فرصت خودت رو از دست نده</div>
+  </header>
+
+  <!-- Form -->
+  <form class="form-card" id="regForm" novalidate>
+
+    <!-- 1. Telegram Username -->
+    <div class="field">
+      <label><span class="num">۱</span> یوزرنیم تلگرام</label>
+      <div class="input-group" id="usernameGroup">
+        <span class="prefix">@</span>
+        <input type="text" id="username" placeholder="AryanGamer" autocomplete="off" spellcheck="false" autocapitalize="off" />
+      </div>
+      <div class="hint" id="usernameHint"></div>
+    </div>
+
+    <!-- 2. Phone -->
+    <div class="field">
+      <label><span class="num">۲</span> شماره موبایل</label>
+      <div class="input-group" id="phoneGroup">
+        <span class="prefix">+98</span>
+        <input type="tel" id="phone" placeholder="914 123 4567" autocomplete="off" inputmode="numeric" />
+      </div>
+      <div class="hint" id="phoneHint"></div>
+    </div>
+
+    <!-- 3. Email -->
+    <div class="field">
+      <label><span class="num">۳</span> آدرس ایمیل</label>
+      <div class="input-group" id="emailGroup">
+        <input type="email" id="email" placeholder="name@example.com" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="hint" id="emailHint"></div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn" id="submitBtn" disabled>
+      <span class="btn-text">ثبت نام در قرعه کشی</span>
+      <span class="btn-spinner"></span>
+    </button>
+
+  </form>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3>ثبت نام انجام شد 🎉</h3>
+      <p>کاربر عزیز، درخواست شما برای ثبت نام ارسال شد. جواب شما در پیوی تلگرام تان به شما اطلاع داده میشود.</p>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const BOT_TOKEN = '9209259068:AAHFkp8_z5NeF8WSZROjMu9qS6xJ6bazApc';
+  const CHAT_ID   = '5875983385';
+  const STORAGE_KEY = 'aryan_raffle_registered';
+
+  const form            = document.getElementById('regForm');
+  const usernameInput   = document.getElementById('username');
+  const phoneInput      = document.getElementById('phone');
+  const emailInput      = document.getElementById('email');
+  const submitBtn       = document.getElementById('submitBtn');
+  const successModal    = document.getElementById('successModal');
+
+  const usernameGroup   = document.getElementById('usernameGroup');
+  const usernameHint    = document.getElementById('usernameHint');
+  const phoneGroup      = document.getElementById('phoneGroup');
+  const phoneHint       = document.getElementById('phoneHint');
+  const emailGroup      = document.getElementById('emailGroup');
+  const emailHint       = document.getElementById('emailHint');
+
+  let isLocked = false;
+  let isSubmitting = false;
+
+  // چک کردن قفل دائمی
+  function checkLock() {
+    if (localStorage.getItem(STORAGE_KEY) === 'true') {
+      isLocked = true;
+      successModal.classList.add('show');
+      form.style.opacity = '0.3';
+      form.style.pointerEvents = 'none';
+      submitBtn.style.display = 'none';
+      return true;
+    }
+    return false;
+  }
+
+  // اعتبار سنجی ساده و بدون دردسر
+  function checkForm() {
+    if (isLocked) return;
+
+    // 1. یوزرنیم (حداقل ۵ حرف)
+    const uVal = usernameInput.value.trim().replace(/\s+/g, '');
+    if (uVal !== usernameInput.value) usernameInput.value = uVal;
+    
+    if (uVal.length >= 5) {
+      usernameGroup.classList.add('success');
+      usernameHint.textContent = '✓ تایید شد';
+      usernameHint.className = 'hint success';
+    } else {
+      usernameGroup.classList.remove('success');
+      usernameHint.textContent = '';
+      usernameHint.className = 'hint';
+    }
+
+    // 2. شماره موبایل (دقیقا ۱۰ رقم)
+    let pVal = phoneInput.value.replace(/\D/g, '');
+    if (pVal.startsWith('0')) pVal = pVal.slice(1);
+    pVal = pVal.slice(0, 10);
+    if (pVal !== phoneInput.value) phoneInput.value = pVal;
+
+    if (pVal.length === 10) {
+      phoneGroup.classList.add('success');
+      phoneHint.textContent = '✓ تایید شد';
+      phoneHint.className = 'hint success';
+    } else {
+      phoneGroup.classList.remove('success');
+      phoneHint.textContent = '';
+      phoneHint.className = 'hint';
+    }
+
+    // 3. ایمیل (داشتن @ و .)
+    const eVal = emailInput.value.trim().replace(/\s+/g, '');
+    if (eVal !== emailInput.value) emailInput.value = eVal;
+
+    if (eVal.includes('@') && eVal.includes('.')) {
+      emailGroup.classList.add('success');
+      emailHint.textContent = '✓ تایید شد';
+      emailHint.className = 'hint success';
+    } else {
+      emailGroup.classList.remove('success');
+      emailHint.textContent = '';
+      emailHint.className = 'hint';
+    }
+
+    // فعال شدن دکمه
+    const allValid = (uVal.length >= 5) && (pVal.length === 10) && (eVal.includes('@') && eVal.includes('.'));
+    submitBtn.disabled = !allValid || isSubmitting;
+  }
+
+  usernameInput.addEventListener('input', checkForm);
+  phoneInput.addEventListener('input', checkForm);
+  emailInput.addEventListener('input', checkForm);
+
+  // تابع ارسال به تلگرام
+  async function sendToTelegram(data) {
+    try {
+      const text = `🎰 <b>ثبت نام جدید</b>\n\n👤 یوزرنیم: @${data.username}\n📱 موبایل: +98 ${data.phone}\n📧 ایمیل: ${data.email}\n🕒 زمان: ${data.time}`;
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: 'HTML'
+        })
+      });
+    } catch (error) {
+      // خطا رو نادیده می‌گیریم تا کاربر گیر نکنه
+      console.log('Telegram Error (Ignored):', error);
+    }
+  }
+
+  // ثبت نام
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isLocked || isSubmitting) return;
+
+    checkForm();
+    if (submitBtn.disabled) return;
+
+    isSubmitting = true;
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    const startTime = Date.now();
+
+    // تلاش برای ارسال
+    await sendToTelegram({
+      username: usernameInput.value,
+      phone: phoneInput.value,
+      email: emailInput.value,
+      time: new Date().toLocaleString('fa-IR')
+    });
+
+    // حداقل ۱.۵ ثانیه لودینگ
+    const elapsed = Date.now() - startTime;
+    if (elapsed < 1500) await new Promise(r => setTimeout(r, 1500 - elapsed));
+
+    // موفقیت‌آمیز جلوه دادن (حتی اگه ارسال نشده باشه)
+    localStorage.setItem(STORAGE_KEY, 'true');
+    isLocked = true;
+    
+    successModal.classList.add('show');
+    form.style.opacity = '0.3';
+    form.style.pointerEvents = 'none';
+    submitBtn.style.display = 'none';
+  });
+
+  // شروع
+  checkLock();
+})();
+</script>
+</body>
+</html>
